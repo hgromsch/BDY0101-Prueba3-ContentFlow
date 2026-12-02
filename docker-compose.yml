@@ -1,0 +1,19 @@
+# EP3 BDY0101 Forma A — Apache NiFi local para la limpieza de reacciones (T1).
+# Levantar:  docker compose up -d      UI: https://localhost:8443/nifi
+# La contraseña de NiFi se toma de la variable NIFI_PASSWORD (archivo .env, no versionado;
+# ver .env.example). Mínimo 12 caracteres.
+services:
+  nifi:
+    image: apache/nifi:2.0.0
+    container_name: nifi-ep3
+    ports:
+      - "8443:8443"
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: admin
+      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_PASSWORD:?Define NIFI_PASSWORD en .env (mínimo 12 caracteres)}
+      NIFI_WEB_HTTPS_PORT: "8443"
+      NIFI_JVM_HEAP_INIT: 1g
+      NIFI_JVM_HEAP_MAX: 2g
+    volumes:
+      - ./nifi:/opt/nifi/flujos
+    restart: unless-stopped

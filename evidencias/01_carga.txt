@@ -1,0 +1,8 @@
+$ set -a; source ../.env; set +a      # MONGODB_URI con credenciales, fuera del repo
+$ docker run --rm -e MONGODB_URI -v "$(pwd)/datos:/datos" mongo:8.0 \
+    sh -c 'mongosh "$MONGODB_URI" --file /datos/cargar.js'
+usuarios: 300 documentos
+publicaciones: 600 documentos
+reacciones: 4840 documentos
+comentarios: 1600 documentos
+campanas: 12 documentos

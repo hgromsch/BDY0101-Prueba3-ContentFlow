@@ -1,0 +1,12 @@
+$ python3 nifi/ejecutar_flujo.py
+Start: PutMongoRecord - reacciones_limpias
+Start: QueryRecord - SELECT DISTINCT
+Run Once: GetMongo - reacciones
+  GetMongo - reacciones                  in=  0 FF  out=  1 FF  leído=       0 B  escrito=  757734 B
+  PutMongoRecord - reacciones_limpias    in=  1 FF  out=  0 FF  leído=  531783 B  escrito=       0 B
+  QueryRecord - SELECT DISTINCT          in=  1 FF  out=  1 FF  leído=  765734 B  escrito=  531783 B
+  cola QueryRecord - SELECT DISTINCT -> PutMongoRecord - reacciones_limpias: en cola 0
+  cola GetMongo - reacciones -> QueryRecord - SELECT DISTINCT: en cola 0
+  cola PutMongoRecord - reacciones_limpias -> Funnel: en cola 0
+  cola QueryRecord - SELECT DISTINCT -> Funnel: en cola 0
+Terminado en 81 s

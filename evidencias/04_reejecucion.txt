@@ -1,0 +1,8 @@
+$ mongosh "$MONGODB_URI" --file scripts/actualizar.js   # 2.ª ejecución (re-ejecutable)
+interacciones_publicacion: 600 documentos
+actividad_usuario: 300 documentos
+cumplimiento_campanas: 12 documentos
+K1 interacciones por publicación = 10.61 (meta ≥ 10) CUMPLE
+K2 usuarios activos            = 86.3% (meta ≥ 90%) NO CUMPLE
+K3 campañas cumplidas          = 16.7% (meta ≥ 50%) NO CUMPLE
+K4 usuarios de alta actividad  = 14.3% (meta ≥ 10%) CUMPLE

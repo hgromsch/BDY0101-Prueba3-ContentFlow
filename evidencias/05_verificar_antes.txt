@@ -1,0 +1,50 @@
+$ mongosh "$MONGODB_URI" --file scripts/verificar.js
+== contentflow.reacciones_limpias (T1, NiFi)
+  reacciones=4840 · duplicados sobrantes=40
+  OK reacciones_limpias=4800 · grupos duplicados=0
+== contentflow_analitica.interacciones_publicacion
+  OK documentos=600
+  OK fecha_publicacion tipo date: 600
+  OK hora en 0–23: 600
+  OK interacciones = reacciones + comentarios
+  suma reacciones=4800 (= reacciones_limpias) · suma comentarios=1567 (con texto)
+{
+  _id: 'pub_1',
+  fecha_publicacion: ISODate('2025-01-12T10:48:38.000Z'),
+  categoria: 'Educación',
+  tipo: 'Imagen',
+  hora: 10,
+  reacciones: 8,
+  comentarios: 1,
+  interacciones: 9
+}
+== contentflow_analitica.actividad_usuario
+  OK documentos=300
+  OK países (6): Argentina, Chile, Colombia, Ecuador, México, Perú
+  segmentos: [{"_id":"Medio","n":150},{"_id":"Bajo","n":66},{"_id":"Alto","n":43},{"_id":"Inactivo","n":41}]
+{
+  _id: 'user_151',
+  nombre: 'Sofía Castro',
+  pais: 'Colombia',
+  dispositivo: 'Desktop',
+  publicaciones: 34,
+  reacciones: 263,
+  comentarios: 85,
+  interacciones: 382,
+  segmento: 'Alto'
+}
+== contentflow_analitica.cumplimiento_campanas
+  OK documentos=12
+  camp_1   Verano Tech          R  90/135 =  66.7%  C 47/52 =  90.4%  No cumplida
+  camp_2   Vuelta a Clases      R  59/ 75 =  78.7%  C 21/27 =  77.8%  No cumplida
+  camp_3   Copa ContentFlow     R  62/ 70 =  88.6%  C 17/15 = 113.3%  Parcial
+  camp_4   Mes del Libro        R  81/ 80 = 101.2%  C 31/36 =  86.1%  Parcial
+  camp_5   Maratón de Series    R 130/170 =  76.5%  C 46/60 =  76.7%  No cumplida
+  camp_6   Desafío Running      R 142/165 =  86.1%  C 43/60 =  71.7%  No cumplida
+  camp_7   IA para Todos        R  77/115 =    67%  C 25/32 =  78.1%  No cumplida
+  camp_8   Festival de Cultura  R 131/110 = 119.1%  C 43/31 = 138.7%  Cumplida
+  camp_9   Tips de Estudio      R  89/ 90 =  98.9%  C 33/43 =  76.7%  No cumplida
+  camp_10  Gamers Unidos        R  87/ 75 =   116%  C 34/32 = 106.2%  Cumplida
+  camp_11  Cine en Casa         R  95/110 =  86.4%  C 30/27 = 111.1%  Parcial
+  camp_12  Innovación Abierta   R  84/ 85 =  98.8%  C 22/20 =   110%  Parcial
+== colecciones en contentflow_analitica: actividad_usuario, cumplimiento_campanas, interacciones_publicacion

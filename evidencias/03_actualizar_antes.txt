@@ -1,0 +1,13 @@
+$ docker run --rm -e MONGODB_URI -v "$(pwd)/scripts:/scripts" mongo:8.0 \
+    sh -c 'mongosh "$MONGODB_URI" --file /scripts/actualizar.js'
+actualizar.js · inicio 2026-12-02T15:20:23.199Z
+Origen: reacciones=4840 · reacciones_limpias=4800 · comentarios=1600 · publicaciones=600 · usuarios=300 · campanas=12
+interacciones_publicacion: 600 documentos
+actividad_usuario: 300 documentos
+  países normalizados: ["Argentina","Chile","Colombia","Ecuador","México","Perú"]
+cumplimiento_campanas: 12 documentos
+K1 interacciones por publicación = 10.61 (meta ≥ 10) CUMPLE
+K2 usuarios activos            = 86.3% (meta ≥ 90%) NO CUMPLE
+K3 campañas cumplidas          = 16.7% (meta ≥ 50%) NO CUMPLE
+K4 usuarios de alta actividad  = 14.3% (meta ≥ 10%) CUMPLE
+actualizar.js · fin (5.9 s)

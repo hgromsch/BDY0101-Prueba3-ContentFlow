@@ -1,0 +1,6 @@
+$ mongosh "$MONGODB_URI" --file scripts/agregar_reacciones.js
+reacciones: 4840 -> 4860 (+20)
+reacciones de prueba presentes (react_4841..react_4860): 20
+
+$ mongosh "$MONGODB_URI" --file scripts/vaciar_reacciones_limpias.js
+reacciones_limpias: 4800 -> 0 (eliminados 4800)
