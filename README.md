@@ -23,6 +23,7 @@ Pipeline completo: archivos JSON → base `contentflow` en MongoDB Atlas → lim
 | `scripts/vaciar_reacciones_limpias.js` | Vacía `reacciones_limpias` antes de repetir la limpieza en NiFi |
 | `evidencias/` | Salidas reales de terminal de cada paso (texto) |
 | `capturas/` | Capturas de NiFi, Atlas Charts (antes/después, filtro, actualización automática) y de las salidas |
+| `informe/` | Informe técnico en PDF (11 páginas) |
 
 > No hay contraseñas ni cadenas de conexión con credenciales en el repositorio. Se usan variables de entorno en un `.env` local (ver `.env.example`), que está en `.gitignore`. NiFi no exporta la contraseña del Controller Service.
 
@@ -120,6 +121,6 @@ Capturas: `capturas/dashboard_antes.png` y `capturas/dashboard_despues_editor.pn
 
 - **P1** Usuarios más activos: Sofía Castro (382 interacciones), Emilio Castillo (292), Cristóbal Torres (269), Martín Espinoza (242). El top 10 concentra el 24,9 % de las interacciones.
 - **P2** Categorías: Deportes 13,41 y Tecnología 12,08 interacciones promedio por publicación; Cultura la más baja (7,35).
-- **P3** Horario: el mejor tramo es de 19:00 a 22:59 (máximo a las 21 h, 16,8); madrugada (00–05 h) y 15–16 h son los más bajos.
+- **P3** Horario: el mejor tramo es de 19:00 a 22:59 (máximo a las 21 h, 16,8); los promedios más bajos están a las 0, 5 y 16 h (6,4–7,0).
 - **P4** Audiencia: 6 países; Chile tiene más usuarios (90) y más usuarios «Alto» (19); Colombia tiene la mayor proporción de inactivos (18,9 %).
 - **P5** Campañas: 2 cumplidas (Festival de Cultura, Gamers Unidos), 4 parciales y 6 no cumplidas.
